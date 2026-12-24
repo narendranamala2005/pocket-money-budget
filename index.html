@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>&#8377;2,000 Pocket Money Budget Plan</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --surface:#fff; --subtle:#f1f3f5; --text:#181a1f; --muted:#5f6672; --border:#e5e7eb;
+    --good:#137333; --good-bg:#e6f4ea; --warn:#b06000; --warn-bg:#fef7e0; --bad:#c5221f; --bad-bg:#fce8e6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:24px 16px 48px; }
+  .container { max-width:720px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  h1 { font-size:1.45rem; font-weight:700; letter-spacing:-0.02em; }
+  .reset-btn { background:var(--surface); border:1px solid var(--border); color:var(--muted); font-size:0.85rem; font-weight:500; padding:7px 14px; border-radius:8px; cursor:pointer; }
+  .reset-btn:hover { background:var(--subtle); color:var(--text); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .hero-label { font-size:0.85rem; color:var(--muted); margin-bottom:4px; }
+  .hero-amount { font-size:2.2rem; font-weight:700; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; }
+  .good { color:var(--good); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .badge { display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; font-size:0.85rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .badge.good { background:var(--good-bg); } .badge.warn { background:var(--warn-bg); } .badge.bad { background:var(--bad-bg); }
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding-top:14px; border-top:1px solid var(--border); }
+  .metric-label { font-size:0.78rem; color:var(--muted); margin-bottom:2px; }
+  .metric-value { font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .income-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .income-row label { font-size:0.92rem; font-weight:600; }
+  .income-input-wrap { display:flex; align-items:center; border:1px solid var(--border); border-radius:8px; padding:0 10px; background:var(--bg); width:160px; }
+  .income-input-wrap span { font-weight:600; color:var(--muted); margin-right:6px; }
+  .income-input-wrap input { border:none; background:transparent; width:100%; padding:8px 0; font-size:1rem; font-weight:600; color:var(--text); outline:none; font-variant-numeric:tabular-nums; }
+  .section-title { font-size:0.95rem; font-weight:600; margin-bottom:12px; }
+  .bar-track { display:flex; height:12px; width:100%; background:var(--subtle); border-radius:999px; overflow:hidden; margin-bottom:14px; }
+  .bar-seg { height:100%; transition:width .2s ease; }
+  .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:8px 14px; }
+  .legend-item { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.84rem; }
+  .legend-left { display:flex; align-items:center; gap:7px; color:var(--muted); min-width:0; }
+  .dot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+  .legend-val { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .cat-card { border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:12px; background:var(--surface); }
+  .cat-card:last-child { margin-bottom:0; }
+  .cat-header { width:100%; display:flex; justify-content:space-between; align-items:center; padding:13px 16px; background:transparent; border:none; cursor:pointer; text-align:left; font-size:0.94rem; font-weight:600; color:var(--text); }
+  .cat-header:hover { background:var(--bg); }
+  .cat-title-wrap, .cat-meta { display:flex; align-items:center; gap:9px; font-variant-numeric:tabular-nums; }
+  .chevron { color:var(--muted); font-size:0.8rem; transition:transform .2s ease; }
+  .cat-card.collapsed .chevron { transform:rotate(-90deg); }
+  .cat-card.collapsed .cat-body { display:none; }
+  .cat-body { padding:4px 16px 16px; border-top:1px solid var(--border); }
+  .field { margin-top:14px; }
+  .field-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.88rem; }
+  .field-value { font-weight:600; font-variant-numeric:tabular-nums; }
+  input[type="range"] { width:100%; height:6px; border-radius:999px; appearance:none; background:var(--border); outline:none; cursor:pointer; }
+  input[type="range"]::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:var(--accent,#1a73e8); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  input[type="range"]::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:var(--accent,#1a73e8); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .range-bounds { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:3px; font-variant-numeric:tabular-nums; }
+  .footer-note { text-align:center; font-size:0.82rem; color:var(--muted); margin-top:8px; padding:0 8px; }
+  @media (max-width:520px) { .metrics { grid-template-columns:1fr 1fr; } .metrics > div:last-child { grid-column:span 2; } .hero-amount { font-size:1.85rem; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>&#8377;2,000 Pocket Money Budget Plan</h1>
+      <button type="button" class="reset-btn" id="resetBtn">Reset Defaults</button>
+    </header>
+    <section class="card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">Amount saved (unspent surplus)</div>
+          <div class="hero-amount good" id="savedAmount">&#8377;600</div>
+        </div>
+        <div class="badge good" id="statusBadge">30.0% saved</div>
+      </div>
+      <div class="metrics">
+        <div><div class="metric-label">Cash received</div><div class="metric-value" id="incomeDisplay">&#8377;2,000</div></div>
+        <div><div class="metric-label">Planned spending</div><div class="metric-value" id="totalSpending">&#8377;1,400</div></div>
+        <div><div class="metric-label">Savings rate</div><div class="metric-value" id="savingsRate">30.0%</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="income-row">
+        <label for="incomeInput">Cash received (&#8377;)</label>
+        <div class="income-input-wrap"><span>&#8377;</span><input id="incomeInput" type="number" min="0" step="50" value="2000" placeholder="Enter amount" /></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Spending breakdown</h2>
+      <div class="bar-track" id="breakdownBar" aria-label="Spending breakdown bar"></div>
+      <div class="legend" id="breakdownLegend"></div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Adjust your spending caps</h2>
+      <div id="categoriesContainer"></div>
+    </section>
+    <p class="footer-note">Your savings update live as you slide expenses. Savings rate turns green at 20%+ (&#8377;400+ saved from &#8377;2,000).</p>
+  </div>
+  <script>
+    const STORAGE_KEY = "pocket_money_budget_v1";
+    const DEFAULT_STATE = {
+      income: 2000,
+      categories: [
+        { key: "food", label: "Tea, Snacks & Outside Food", color: "#e37400", open: true, fields: [
+          { key: "tea_snacks", label: "Tea, Coffee & Snacks", value: 300, min: 0, max: 1200, step: 25 },
+          { key: "outside_meals", label: "Canteen / Outside Meals", value: 350, min: 0, max: 1200, step: 25 }
+        ]},
+        { key: "travel", label: "Travel & Commute", color: "#1a73e8", open: true, fields: [
+          { key: "bus_metro", label: "Bus / Train / Metro", value: 300, min: 0, max: 1000, step: 25 },
+          { key: "auto_rides", label: "Auto / Short Rides", value: 150, min: 0, max: 800, step: 25 }
+        ]},
+        { key: "essentials", label: "Study & Personal Essentials", color: "#1e8e3e", open: true, fields: [
+          { key: "print_stationery", label: "Printing & Stationery", value: 150, min: 0, max: 600, step: 25 },
+          { key: "personal_misc", label: "Personal / Small Essentials", value: 150, min: 0, max: 800, step: 25 }
+        ]}
+      ]
+    };
+    const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_STATE));
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaults();
+        const saved = JSON.parse(raw), st = cloneDefaults();
+        if (typeof saved.income === "number" && saved.income >= 0) st.income = saved.income;
+        if (saved.values && typeof saved.values === "object") {
+          st.categories.forEach(c => c.fields.forEach(f => {
+            if (typeof saved.values[f.key] === "number") f.value = Math.min(f.max, Math.max(f.min, saved.values[f.key]));
+          }));
+        }
+        return st;
+      } catch { return cloneDefaults(); }
+    }
+    function saveState() {
+      try {
+        const values = {};
+        state.categories.forEach(c => c.fields.forEach(f => { values[f.key] = f.value; }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ income: state.income, values }));
+      } catch {}
+    }
+    const formatINR = n => (n < 0 ? "-" : "") + "\u20B9" + Math.abs(Math.round(n)).toLocaleString("en-IN");
+    let state = loadState();
+    const $ = id => document.getElementById(id);
+    const incomeInput = $("incomeInput"), savedAmountEl = $("savedAmount"), statusBadgeEl = $("statusBadge"),
+      incomeDisplayEl = $("incomeDisplay"), totalSpendingEl = $("totalSpending"), savingsRateEl = $("savingsRate"),
+      breakdownBarEl = $("breakdownBar"), breakdownLegendEl = $("breakdownLegend"), categoriesContainerEl = $("categoriesContainer");
+    function renderCategories() {
+      categoriesContainerEl.innerHTML = "";
+      state.categories.forEach(cat => {
+        const card = document.createElement("div");
+        card.className = "cat-card" + (cat.open ? "" : " collapsed");
+        card.style.setProperty("--accent", cat.color);
+        const header = document.createElement("button");
+        header.type = "button"; header.className = "cat-header";
+        header.innerHTML = `<span class="cat-title-wrap"><span class="dot" style="background:${cat.color}"></span><span>${cat.label}</span></span><span class="cat-meta"><span id="cat-total-${cat.key}">\u20B90</span><span class="chevron">&#9660;</span></span>`;
+        header.addEventListener("click", () => { cat.open = !cat.open; card.classList.toggle("collapsed", !cat.open); });
+        const body = document.createElement("div");
+        body.className = "cat-body";
+        cat.fields.forEach(field => {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          wrap.innerHTML = `<div class="field-top"><label for="slider-${field.key}">${field.label}</label><span class="field-value" id="val-${field.key}">${formatINR(field.value)}</span></div><input id="slider-${field.key}" type="range" min="${field.min}" max="${field.max}" step="${field.step}" value="${field.value}" /><div class="range-bounds"><span>${formatINR(field.min)}</span><span>${formatINR(field.max)}</span></div>`;
+          wrap.querySelector("input").addEventListener("input", e => {
+            field.value = Number(e.target.value);
+            $("val-" + field.key).textContent = formatINR(field.value);
+            saveState(); updateTotals();
+          });
+          body.appendChild(wrap);
+        });
+        card.append(header, body);
+        categoriesContainerEl.appendChild(card);
+      });
+    }
+    function updateTotals() {
+      const income = Math.max(0, Number(state.income) || 0);
+      let totalSpent = 0;
+      const catTotals = state.categories.map(cat => {
+        const sum = cat.fields.reduce((acc, f) => acc + f.value, 0);
+        totalSpent += sum;
+        const el = $("cat-total-" + cat.key);
+        if (el) el.textContent = formatINR(sum);
+        return { label: cat.label, color: cat.color, sum };
+      });
+      const saved = income - totalSpent;
+      const rate = income > 0 ? (saved / income) * 100 : (totalSpent > 0 ? -100 : 0);
+      savedAmountEl.textContent = formatINR(saved);
+      incomeDisplayEl.textContent = formatINR(income);
+      totalSpendingEl.textContent = formatINR(totalSpent);
+      savingsRateEl.textContent = income > 0 ? `${rate.toFixed(1)}%` : "\u2014";
+      const tier = saved < 0 ? "bad" : (rate >= 20 ? "good" : "warn");
+      const badgeText = saved < 0 ? `${formatINR(Math.abs(saved))} over` : `${rate.toFixed(1)}% saved`;
+      savedAmountEl.className = `hero-amount ${tier}`;
+      statusBadgeEl.className = `badge ${tier}`;
+      statusBadgeEl.textContent = badgeText;
+      const denom = Math.max(income, totalSpent, 1);
+      breakdownBarEl.innerHTML = ""; breakdownLegendEl.innerHTML = "";
+      catTotals.forEach(item => {
+        if (item.sum > 0) {
+          const seg = document.createElement("div");
+          seg.className = "bar-seg"; seg.style.width = `${(item.sum / denom) * 100}%`; seg.style.background = item.color;
+          seg.title = `${item.label}: ${formatINR(item.sum)}`; breakdownBarEl.appendChild(seg);
+        }
+        const leg = document.createElement("div"); leg.className = "legend-item";
+        const pct = income > 0 ? ` (${((item.sum / income) * 100).toFixed(0)}%)` : "";
+        leg.innerHTML = `<span class="legend-left"><span class="dot" style="background:${item.color}"></span><span>${item.label}</span></span><span class="legend-val">${formatINR(item.sum)}${pct}</span>`;
+        breakdownLegendEl.appendChild(leg);
+      });
+      if (saved > 0) {
+        const sSeg = document.createElement("div");
+        sSeg.className = "bar-seg"; sSeg.style.width = `${(saved / denom) * 100}%`; sSeg.style.background = "#c8e6c9";
+        sSeg.title = `Saved: ${formatINR(saved)}`; breakdownBarEl.appendChild(sSeg);
+      }
+      const sLeg = document.createElement("div"); sLeg.className = "legend-item";
+      sLeg.innerHTML = `<span class="legend-left"><span class="dot" style="background:${saved >= 0 ? "#81c784" : "#c5221f"}"></span><span>${saved >= 0 ? "Saved" : "Overspent"}</span></span><span class="legend-val">${formatINR(Math.abs(saved))}</span>`;
+      breakdownLegendEl.appendChild(sLeg);
+    }
+    incomeInput.value = state.income;
+    incomeInput.addEventListener("input", e => { const v = parseFloat(e.target.value); state.income = isNaN(v) || v < 0 ? 0 : v; saveState(); updateTotals(); });
+    $("resetBtn").addEventListener("click", () => { state = cloneDefaults(); incomeInput.value = state.income; saveState(); renderCategories(); updateTotals(); });
+    renderCategories(); updateTotals();
+  </script>
+</body>
+</html>
